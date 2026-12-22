@@ -1,0 +1,165 @@
+/* ==========================================================
+   NATURE JOIAS — páginas de compra (compra, carrinho, finalizar)
+   Carregado DEPOIS de style.css: reaproveita fontes, cores,
+   cabeçalho e rodapé, e só sobrescreve o que é diferente.
+   ========================================================== */
+
+/* Cabeçalho escuro, sem banner */
+header {
+    background: var(--verde-escuro);
+    padding-bottom: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+
+.topbar {
+    padding-bottom: 14px;
+}
+
+nav a {
+    color: #fff;
+}
+
+nav a:hover {
+    color: var(--menta);
+}
+
+/* ---------- Produto ---------- */
+.produto {
+    display: grid;
+    grid-template-columns: minmax(220px, 400px) 1fr;
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+    padding: 48px 0;
+}
+
+.produto > img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--raio);
+    box-shadow: 0 6px 20px rgba(7, 57, 30, .18);
+}
+
+.descri_text h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.preco {
+    margin: 8px 0 28px;
+    font-family: var(--fonte-texto);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.descri_card {
+    padding: clamp(20px, 3vw, 32px);
+    background-color: var(--menta);
+    border-radius: var(--raio);
+}
+
+.descri_card h3 {
+    margin: 0 0 10px;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+
+.descri_card p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* ---------- Botões ---------- */
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px clamp(16px, 4vw, 48px);
+    margin: 48px 0 0;
+}
+
+.botoes a,
+.botoes button {
+    padding: 12px 26px;
+    border: 2px solid var(--verde);
+    border-radius: 8px;
+    background-color: var(--verde);
+    color: #fff;
+    font-family: var(--fonte-texto);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.botoes a:hover,
+.botoes button:hover {
+    background-color: var(--verde-escuro);
+    border-color: var(--verde-escuro);
+    transform: translateY(-2px);
+}
+
+.botoes .secundario {
+    background-color: transparent;
+    color: var(--verde);
+}
+
+.botoes .secundario:hover {
+    background-color: var(--verde);
+    border-color: var(--verde);
+    color: #fff;
+}
+
+/* ---------- Carrinho / Finalizar compra ---------- */
+.unico {
+    margin: 0 0 32px;
+    text-align: center;
+    color: var(--verde);
+    font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.finalizacao {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 32px);
+    background-color: var(--menta);
+    border-radius: var(--raio);
+}
+
+.finalizacao p {
+    margin: 0;
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+}
+
+.p1 {
+    color: var(--verde);
+}
+
+.finalizacao .p2 {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(4, 91, 45, .3);
+    text-align: right;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 720px) {
+    .produto {
+        grid-template-columns: 1fr;
+        padding: 32px 0;
+    }
+
+    .produto > img {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .botoes {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}
